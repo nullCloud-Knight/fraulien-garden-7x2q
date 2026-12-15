@@ -314,7 +314,8 @@ QS.splice(0,QS.length,
 {t:'Green Thumb',o:'harv',n:40,m:150,d:'Harvest 40 flowers'},
 {t:'Our Spot',o:'sfish',n:3,m:165,d:'Catch 3 fish at the east side of the Quiet Pond, near the two chairs'},
 {t:'Our Day',o:'ours',n:3,m:180,d:'Grow 3 of our special flowers'});
-function qcheck(){const q=QS[S.q.i];if(q&&S.q.p>=q.n&&S.pt>=q.m*60&&(!q.need||q.need())&&!cur&&!shopOpen)qdone()}
+let qwait=0;function qcheck(){const q=QS[S.q.i];if(q&&S.q.p>=q.n&&(!q.need||q.need())&&!qwait){qwait=1;setTimeout(qgo,5000)}}
+function qgo(){const q=QS[S.q.i];if(!q||S.q.p<q.n||(q.need&&!q.need())){qwait=0;return}if(cur||shopOpen||!started||(MAPS[S.sc]&&MAPS[S.sc].fb!==undefined)){setTimeout(qgo,1000);return}qwait=0;qdone()}
 setInterval(()=>{if(document.hidden||shopOpen||!started||fp)return;S.pt++;if(S.pt%20==0){qcheck();hud();save()}},1000);
 MAPS[3].f.push([2,3,7],[9,6,7],[13,4,7],[6,2,7],[10,7,7]);MAPS[1].f.push([4,8,9],[10,4,9],[6,6,9],[13,5,9]);MAPS[4].f.push([4,4,8],[11,5,8],[6,7,8]);MAPS[2].f.push([5,8,8],[9,8,8]);
 MAPS[2].L.push({r:[11,3,11,4],k:'spot',a:'spot'});
